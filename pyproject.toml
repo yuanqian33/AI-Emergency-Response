@@ -1,0 +1,41 @@
+[project]
+name = "ai-yinji"
+version = "0.1.0"
+description = "基于向量数据库的智能问答系统 - RAG-based Q&A System"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "chromadb>=1.2.1",
+    "llama-index>=0.14.6",
+    "llama-index-embeddings-openai>=0.5.1",
+    "llama-index-embeddings-openai-like>=0.2.2",
+    "llama-index-llms-openai-like>=0.5.3",
+    "llama-index-vector-stores-chroma>=0.5.3",
+    "llama-index-readers-file>=0.1.0",
+    "llama-index-readers-database>=0.2.0",
+    "pandas>=2.0.0",
+    "openpyxl>=3.1.0",
+    "python-dotenv>=1.2.0",
+    "mysql-connector-python>=8.0.0",
+    "sqlalchemy>=2.0.0",
+    "loguru>=0.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+]
+
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["*.txt", "*.md"]

@@ -1,0 +1,13 @@
+2025-11-13 15:29:14,438 - __main__ - INFO - 启动代理服务器，端口: 8000
+2025-11-13 15:29:14,439 - __main__ - INFO - LLM 服务: http://localhost:8001
+2025-11-13 15:29:14,439 - __main__ - INFO - Embedding 服务: http://localhost:8002
+2025-11-13 15:29:14,439 - __main__ - INFO - API 兼容 OpenAI 格式，直接转发请求（不做模型名称映射）
+2025-11-13 15:29:14,451 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8000
+ * Running on http://172.17.0.4:8000
+2025-11-13 15:29:14,452 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-11-13 15:29:35,885 - __main__ - INFO - 转发 Embedding 请求到 http://localhost:8002, 模型: Qwen3-Embedding-8B
+2025-11-13 15:29:36,464 - werkzeug - INFO - 127.0.0.1 - - [13/Nov/2025 15:29:36] "POST /v1/embeddings HTTP/1.1" 200 -
+2025-11-13 15:30:12,408 - __main__ - INFO - 转发 Chat 请求到 http://localhost:8001, 模型: Qwen3-8B
+2025-11-13 15:30:15,299 - werkzeug - INFO - 127.0.0.1 - - [13/Nov/2025 15:30:15] "POST /v1/chat/completions HTTP/1.1" 200 -

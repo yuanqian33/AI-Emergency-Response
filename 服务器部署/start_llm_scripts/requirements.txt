@@ -1,0 +1,8 @@
+# vllm包
+
+# Proxy server dependencies
+flask>=2.0.0
+requests>=2.25.0
+
+# Embedding server dependencies
+sentence-transformers>=2.2.0

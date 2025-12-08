@@ -1,0 +1,46 @@
+大模型启动说明
+# 方式一：使用绝对路径
+/root/autodl-tmp/workspace/start_llm_scripts/start_vllm.sh start
+
+# 方式二：进入目录后执行
+cd /root/autodl-tmp/workspace/start_llm_scripts
+./start_vllm.sh start
+
+
+# 查看服务状态
+/root/autodl-tmp/workspace/start_llm_scripts/start_vllm.sh status
+
+# 停止所有服务
+/root/autodl-tmp/workspace/start_llm_scripts/start_vllm.sh stop
+
+# 重启所有服务
+/root/autodl-tmp/workspace/start_llm_scripts/start_vllm.sh restart
+
+# 查看帮助
+/root/autodl-tmp/workspace/start_llm_scripts/start_vllm.sh
+
+
+# 统一 API 入口
+http://localhost:8000/v1
+
+
+ curl http://localhost:8000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "/root/autodl-tmp/workspace/models/Qwen/Qwen3-4B",
+    "messages": [{"role": "user", "content": "你好"}]
+  }'
+
+
+curl http://localhost:8001/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "/root/autodl-tmp/workspace/models/Qwen/Qwen3-4B",
+    "messages": [{"role": "user", "content": "你好"}]
+  }'
+curl http://localhost:8000/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "Qwen3-4B",
+    "messages": [{"role": "user", "content": "你好"}]
+  }'
