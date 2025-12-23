@@ -3,11 +3,13 @@
 便于调试和分析单个问题的查询过程
 """
 import time
+from pathlib import Path
 from dotenv import load_dotenv
 from loguru import logger
 
-# 加载环境变量
-load_dotenv()
+# 加载环境变量 - 明确指定项目根目录的 .env 文件路径
+env_path = Path(__file__).parent.parent / ".env"
+load_dotenv(dotenv_path=env_path)
 
 # 导入模块
 from ai_yinji.models.model_loader import get_model_loaders
@@ -120,6 +122,7 @@ def test_single_query(question: str):
         
         # 返回最后一个结果（如果需要返回所有结果，可以返回 last_result）
         return {'answer': last_result, 'source': 'hybrid'}
+         
         
     except Exception as e:
         total_time = time.time() - test_start_time
@@ -163,7 +166,8 @@ def main():
         #logger.info(f"\n{'='*80}")
         logger.info(f"问题 {idx}/{len(test_questions)}")
         #logger.info(f"{'='*80}")
-        test_single_query(question)
+        result = test_single_query(question)
+        logger.info(f"查询结果: {result}")
         #logger.info("\n")
     
     main_execution_time = time.time() - main_start_time
