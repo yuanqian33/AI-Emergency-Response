@@ -20,6 +20,7 @@ dependencies = [
     "sqlalchemy>=2.0.0",
     "loguru>=0.7.0",
     "openagents>=0.8.1",
+    "python-docx>=1.2.0",
 ]
 
 [project.optional-dependencies]
