@@ -38,13 +38,15 @@ def check_table_comments():
             
             # 查询表注释
             query = f"""
-            SELECT table_comment 
-            FROM information_schema.tables 
+            SELECT table_comment
+            FROM information_schema.tables
             WHERE table_schema = '{database}' AND table_name = '{table_name}'
             """
             result = db.execute_query(query)
-            if result and result[0].get('table_comment'):
-                logger.info(f"表注释: {result[0]['table_comment']}")
+            # 兼容大小写不同的键名（mysql-connector 可能返回大写或小写）
+            if result and (result[0].get('table_comment') or result[0].get('TABLE_COMMENT')):
+                comment = result[0].get('table_comment') or result[0].get('TABLE_COMMENT', '')
+                logger.info(f"表注释: {comment}")
             else:
                 logger.info("表注释: 无")
             
@@ -61,7 +63,11 @@ def check_table_comments():
             if columns:
                 logger.info(f"\n有注释的字段 ({len(columns)} 个):")
                 for col in columns:
-                    logger.info(f"  - {col['column_name']:30} ({col['column_type']:20}) : {col['column_comment']}")
+                    # 兼容大小写不同的键名（mysql-connector 可能返回大写或小写）
+                    col_name = col.get('column_name') or col.get('COLUMN_NAME', 'N/A')
+                    col_type = col.get('column_type') or col.get('COLUMN_TYPE', 'N/A')
+                    col_comment = col.get('column_comment') or col.get('COLUMN_COMMENT', '')
+                    logger.info(f"  - {col_name:30} ({col_type:20}) : {col_comment}")
             else:
                 logger.info("\n无注释字段")
         
