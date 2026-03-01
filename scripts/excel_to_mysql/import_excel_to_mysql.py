@@ -192,22 +192,36 @@ def import_data_to_table(
     """
     try:
         # 处理 NaN 值，替换为 None
+        # 首先处理字符串 'nan'（忽略大小写）
+        df = df.replace(['nan', 'NaN', 'NAN'], None)
+        # 然后处理 pandas NA 和空字符串
         df = df.replace({pd.NA: None, '': None})
+        # 最后确保所有 NaN 值都被替换
         df = df.where(pd.notnull(df), None)
-        
+
         # 获取列名
         columns = df.columns.tolist()
-        
+
         # 生成 INSERT 语句
         col_names = ', '.join([f"`{col}`" for col in columns])
         placeholders = ', '.join(['%s' for _ in columns])
         insert_sql = f"INSERT INTO `{table_name}` ({col_names}) VALUES ({placeholders})"
-        
+
         # 准备数据，将 DataFrame 转换为列表
+        # 使用 to_dict('records') 方法可以更好地处理 NaN 值
         records = []
         for _, row in df.iterrows():
-            record = tuple(row)
-            records.append(record)
+            # 将行转换为字典，然后确保所有值都不是 NaN
+            record_dict = row.to_dict()
+            # 检查并替换任何残留的 NaN 值
+            cleaned_record = []
+            for key, value in record_dict.items():
+                # 处理各种 NaN 情况
+                if pd.isna(value) or value == 'nan' or value == 'NaN' or value == 'NAN':
+                    cleaned_record.append(None)
+                else:
+                    cleaned_record.append(value)
+            records.append(tuple(cleaned_record))
         
         # 分批插入
         total_rows = len(records)
